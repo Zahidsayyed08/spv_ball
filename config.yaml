@@ -1,0 +1,26 @@
+# config.yaml - baseline training config
+# device: cuda
+
+data:
+  raw_dir: data/raw/train
+  processed_dir: data/processed
+  img_exts: ['.jpg', '.jpeg', '.png']
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+  input_size: 640
+
+training:
+  model: yolov8n
+  epochs: 50
+  batch_size: 8
+  lr: 0.01
+  optimizer: SGD
+  scheduler: OneCycleLR
+
+augmentations:
+  hflip: true
+  blur: true
+  brightness: 0.2
+  motion_blur: true
